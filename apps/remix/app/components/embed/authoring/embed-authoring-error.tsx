@@ -3,7 +3,7 @@ import { match } from 'ts-pattern';
 
 import { ZEmbedAuthoringErrorReasonSchema } from '~/utils/embed-authoring-error';
 
-const EMBEDDING_EDITOR_DOCS_URL = 'https://docs.documenso.com/docs/developers/embedding/editor';
+const EMBEDDING_EDITOR_DOCS_URL = 'https://github.com/exodusitadmin/sign';
 
 export type EmbedAuthoringErrorProps = {
   reason: string | undefined;
@@ -23,7 +23,7 @@ export const EmbedAuthoringError = ({ reason }: EmbedAuthoringErrorProps) => {
         <Trans key="expired">Create a new token if this one has expired. They last 1 hour by default.</Trans>,
         <Trans key="scope">If the token has a scope, it must match the ID you are editing.</Trans>,
         <Trans key="staging">
-          On staging, set the <Highlight>host</Highlight> prop to https://stg-app.documenso.com.
+          On staging, set the <Highlight>host</Highlight> prop to https://stg-sign.ehg.llc.
         </Trans>,
       ],
     }))

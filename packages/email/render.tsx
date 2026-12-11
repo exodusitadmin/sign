@@ -69,6 +69,15 @@ export const render = async (element: React.ReactNode, options?: RenderOptions) 
           theme: {
             extend: {
               colors: tailwindColors,
+              fontFamily: {
+                sans: ['Open Sans', 'system-ui', 'Segoe UI', 'sans-serif'],
+              },
+              borderRadius: {
+                lg: '0px',
+                md: '0px',
+                sm: '0px',
+                DEFAULT: '0px',
+              },
             },
           },
         }}

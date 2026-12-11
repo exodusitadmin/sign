@@ -1,3 +1,12 @@
+import {
+  PRODUCT_CONTACT_EMAIL,
+  PRODUCT_CONTACT_PHONE,
+  PRODUCT_NAME,
+  PRODUCT_SOURCE_ATTRIBUTION,
+  PRODUCT_SOURCE_URL,
+  PRODUCT_TAGLINE,
+  PRODUCT_TITLE,
+} from '@documenso/lib/constants/brand';
 import { Trans } from '@lingui/react/macro';
 import { Fragment } from 'react';
 
@@ -32,11 +41,7 @@ export const TemplateFooter = ({ isDocument = true, reportUrl }: TemplateFooterP
       {isDocument && !branding.brandingHidePoweredBy && (
         <Text className="my-4 text-base text-muted-foreground">
           <Trans>
-            This document was sent using{' '}
-            <Link className="text-primary" href="https://documen.so/mail-footer">
-              Documenso
-            </Link>
-            .
+            This document was sent using <Link href="https://sign.ehg.llc">{PRODUCT_NAME}</Link>.
           </Trans>
         </Text>
       )}
@@ -62,13 +67,16 @@ export const TemplateFooter = ({ isDocument = true, reportUrl }: TemplateFooterP
         </Text>
       )}
 
-      {!branding.brandingEnabled && (
-        <Text className="my-8 text-muted-foreground text-sm">
-          Documenso, Inc.
-          <br />
-          2261 Market Street, #5211, San Francisco, CA 94114, USA
-        </Text>
-      )}
+      <Text className="my-8 text-muted-foreground text-sm">
+        {PRODUCT_TITLE}
+        <br />
+        {PRODUCT_TAGLINE}
+        <br />
+        <Link href={`mailto:${PRODUCT_CONTACT_EMAIL}`}>{PRODUCT_CONTACT_EMAIL}</Link>
+        {` · ${PRODUCT_CONTACT_PHONE}`}
+        <br />
+        <Link href={PRODUCT_SOURCE_URL}>{PRODUCT_SOURCE_ATTRIBUTION}</Link>
+      </Text>
     </Section>
   );
 };
