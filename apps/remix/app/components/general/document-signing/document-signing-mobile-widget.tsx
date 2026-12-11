@@ -10,7 +10,7 @@ import { match } from 'ts-pattern';
 import { useEmbedSigningContext } from '~/components/embed/embed-signing-context';
 import { SIGNING_VIEWPORT_OVERLAY_ATTRIBUTE } from '~/utils/scroll-to-signing-field';
 
-import { BrandingLogo } from '../branding-logo';
+import { BrandingLogoIcon } from '../branding-logo-icon';
 import EnvelopeSignerForm from '../envelope-signing/envelope-signer-form';
 import { EnvelopeSignerCompleteDialog } from '../envelope-signing/envelope-signing-complete-dialog';
 import { useRequiredEnvelopeSigningContext } from './envelope-signing-provider';
@@ -115,7 +115,7 @@ export const DocumentSigningMobileWidget = () => {
                   <span>
                     <Trans>Powered by</Trans>
                   </span>
-                  <BrandingLogo className="ml-2 inline-block h-[14px]" />
+                  <BrandingLogoIcon className="ml-2 inline-block h-4 w-4" />
                 </div>
               )}
             </div>

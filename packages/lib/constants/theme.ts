@@ -20,33 +20,33 @@ import type { TCssVarsSchema } from '../types/css-vars';
  * !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
  */
 export const DEFAULT_BRAND_COLORS = {
-  background: '#ffffff', //              0 0% 100%
-  foreground: '#0f172a', //              222.2 47.4% 11.2%
-  muted: '#f1f5f9', //                   210 40% 96.1%
-  mutedForeground: '#64748b', //         215.4 16.3% 46.9%
+  background: '#fafaf7', //              60 23.1% 97.5%
+  foreground: '#0a0a0a', //              0 0% 3.9%
+  muted: '#f2f2ee', //                   60 13.3% 94.1%
+  mutedForeground: '#5c5f6b', //         228 7.5% 39%
   popover: '#ffffff', //                 0 0% 100%
-  popoverForeground: '#0f172a', //       222.2 47.4% 11.2%
+  popoverForeground: '#0a0a0a', //       0 0% 3.9%
   card: '#ffffff', //                    0 0% 100%
-  cardBorder: '#e2e8f0', //              214.3 31.8% 91.4%
-  cardForeground: '#0f172a', //          222.2 47.4% 11.2%
-  fieldCard: '#e2f8d3', //               95 74% 90%
-  fieldCardBorder: '#a2e771', //         95.08 71.08% 67.45%
-  fieldCardForeground: '#0f172a', //     222.2 47.4% 11.2%
-  widget: '#f7f7f7', //                  0 0% 97%
-  widgetForeground: '#f2f2f2', //        0 0% 95%
-  border: '#e2e8f0', //                  214.3 31.8% 91.4%
-  input: '#e2e8f0', //                   214.3 31.8% 91.4%
-  primary: '#a2e771', //                 95.08 71.08% 67.45%
-  primaryForeground: '#162c07', //       95.08 71.08% 10%
-  secondary: '#f1f5f9', //               210 40% 96.1%
-  secondaryForeground: '#0f172a', //     222.2 47.4% 11.2%
-  accent: '#f1f5f9', //                  210 40% 96.1%
-  accentForeground: '#0f172a', //        222.2 47.4% 11.2%
-  destructive: '#ff0000', //             0 100% 50%
-  destructiveForeground: '#f8fafc', //   210 40% 98%
-  ring: '#a2e771', //                    95.08 71.08% 67.45%
-  warning: '#e1cb05', //                 54 96% 45%
-  envelopeEditorBackground: '#f8fafc', //210 40% 98.04%
+  cardBorder: '#dedfd8', //              68.6 9.9% 86.1%
+  cardForeground: '#0a0a0a', //          0 0% 3.9%
+  fieldCard: '#eef4fd', //               216 78.9% 96.3%
+  fieldCardBorder: '#4a8aef', //         216.7 83.8% 61.4%
+  fieldCardForeground: '#0a0a0a', //     0 0% 3.9%
+  widget: '#ffffff', //                  0 0% 100%
+  widgetForeground: '#0a0a0a', //        0 0% 3.9%
+  border: '#dedfd8', //                  68.6 9.9% 86.1%
+  input: '#5c5f6b', //                   228 7.5% 39%
+  primary: '#0a0a0a', //                 0 0% 3.9%
+  primaryForeground: '#ffffff', //       0 0% 100%
+  secondary: '#f2f2ee', //               60 13.3% 94.1%
+  secondaryForeground: '#0a0a0a', //     0 0% 3.9%
+  accent: '#4a8aef', //                  216.7 83.8% 61.4%
+  accentForeground: '#0a0a0a', //        0 0% 3.9%
+  destructive: '#a33b3b', //             0 46.8% 43.5%
+  destructiveForeground: '#ffffff', //   0 0% 100%
+  ring: '#2f6fdb', //                    217.7 70.5% 52.2%
+  warning: '#9a6a1c', //                 37.1 69.2% 35.7%
+  envelopeEditorBackground: '#fafaf7', //60 23.1% 97.5%
   // `cardBorderTint` is intentionally excluded from the colour-picker UI:
   // unlike the rest of these tokens it is consumed via `rgb(var(--token))`
   // (not `hsl(...)`) and stored as raw RGB triplets in `theme.css`. It does
@@ -55,4 +55,4 @@ export const DEFAULT_BRAND_COLORS = {
   // `DEFAULT_BRAND_RADIUS` below.
 } as const satisfies Record<keyof Omit<TCssVarsSchema, 'radius' | 'cardBorderTint'>, string>;
 
-export const DEFAULT_BRAND_RADIUS = '0.5rem';
+export const DEFAULT_BRAND_RADIUS = '0rem';

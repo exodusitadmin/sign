@@ -1,42 +1,62 @@
 import { NEXT_PUBLIC_WEBAPP_URL } from '@documenso/lib/constants/app';
+import { PRODUCT_NAME, PRODUCT_SITE_URL, PRODUCT_TAGLINE, PRODUCT_TITLE } from '@documenso/lib/constants/brand';
 import { i18n, type MessageDescriptor } from '@lingui/core';
 
 export const appMetaTags = (title?: MessageDescriptor) => {
-  const description =
-    'Join Documenso, the open signing infrastructure, and get a 10x better signing experience. Pricing starts at $30/mo. forever! Sign in now and enjoy a faster, smarter, and more beautiful document signing process. Integrates with your favorite tools, customizable, and expandable. Support our mission and become a part of our open-source community.';
+  const description = PRODUCT_TAGLINE;
+  const image = `${NEXT_PUBLIC_WEBAPP_URL()}/sign-og-1200x630.png`;
 
   return [
     {
-      title: title ? `${i18n._(title)} - Documenso` : 'Documenso',
+      title: title ? `${i18n._(title)} - ${PRODUCT_NAME}` : PRODUCT_NAME,
     },
     {
       name: 'description',
       content: description,
     },
     {
-      name: 'keywords',
-      content:
-        'Documenso, open source, DocuSign alternative, document signing, open signing infrastructure, open-source community, fast signing, beautiful signing, smart templates',
-    },
-    {
       name: 'author',
-      content: 'Documenso, Inc.',
+      content: 'Exodus IT',
     },
     {
       name: 'robots',
       content: 'index, follow',
     },
     {
+      name: 'theme-color',
+      content: '#1a1f2e',
+    },
+    {
+      property: 'og:site_name',
+      content: PRODUCT_NAME,
+    },
+    {
       property: 'og:title',
-      content: 'Documenso - The Open Source DocuSign Alternative',
+      content: PRODUCT_TITLE,
     },
     {
       property: 'og:description',
       content: description,
     },
     {
+      property: 'og:url',
+      content: PRODUCT_SITE_URL,
+    },
+    {
       property: 'og:image',
-      content: `${NEXT_PUBLIC_WEBAPP_URL()}/opengraph-image.jpg`,
+      content: image,
+    },
+    {
+      property: 'og:image:width',
+      content: '1200',
+    },
+    {
+      property: 'og:image:height',
+      content: '630',
+    },
+    {
+      property: 'og:image:alt',
+      content: PRODUCT_TITLE,
     },
     {
       property: 'og:type',
@@ -47,16 +67,12 @@ export const appMetaTags = (title?: MessageDescriptor) => {
       content: 'summary_large_image',
     },
     {
-      name: 'twitter:site',
-      content: '@documenso',
-    },
-    {
       name: 'twitter:description',
       content: description,
     },
     {
       name: 'twitter:image',
-      content: `${NEXT_PUBLIC_WEBAPP_URL()}/opengraph-image.jpg`,
+      content: image,
     },
   ];
 };

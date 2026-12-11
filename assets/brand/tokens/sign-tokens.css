@@ -1,0 +1,77 @@
+/* Sign. by Exodus IT: design tokens for sign.ehg.llc (white-labeled Documenso).
+   Tailwind/shadcn format: HSL channels, read as hsl(var(--name)).
+   Every color is an Exodus IT token; the comment names it. Light = exodus-paper, dark = exodus-black.
+   Fonts load from Google Fonts:
+   https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Open+Sans:ital,wght@0,300;0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap */
+
+@layer base {
+  :root {
+    --background: 60 23.1% 97.5%; /* #fafaf7 · exodus-paper */
+    --foreground: 0 0% 3.9%; /* #0a0a0a · exodus-ink */
+    --card: 0 0% 100%; /* #ffffff · exodus-white */
+    --card-foreground: 0 0% 3.9%; /* #0a0a0a · exodus-ink */
+    --popover: 0 0% 100%; /* #ffffff · exodus-white */
+    --popover-foreground: 0 0% 3.9%; /* #0a0a0a · exodus-ink */
+    --primary: 0 0% 3.9%; /* #0a0a0a · btn-bg (exodus-ink) */
+    --primary-foreground: 0 0% 100%; /* #ffffff · btn-ink (exodus-white) */
+    --secondary: 60 13.3% 94.1%; /* #f2f2ee · exodus-black-ink, used as a light wash */
+    --secondary-foreground: 0 0% 3.9%; /* #0a0a0a · exodus-ink */
+    --muted: 60 13.3% 94.1%; /* #f2f2ee · exodus-black-ink, used as a light wash */
+    --muted-foreground: 228 7.5% 39%; /* #5c5f6b · exodus-muted */
+    --accent: 216.7 83.8% 61.4%; /* #4a8aef · exodus-blue */
+    --accent-foreground: 0 0% 3.9%; /* #0a0a0a · on-accent (exodus-ink) */
+    --destructive: 0 46.8% 43.5%; /* #a33b3b · exodus-bad */
+    --destructive-foreground: 0 0% 100%; /* #ffffff · exodus-white */
+    --success: 143.8 47% 32.5%; /* #2c7a4b · exodus-ok */
+    --success-foreground: 0 0% 100%; /* #ffffff · exodus-white */
+    --warning: 37.1 69.2% 35.7%; /* #9a6a1c · exodus-warn */
+    --border: 68.6 9.9% 86.1%; /* #dedfd8 · exodus-rule */
+    --input: 228 7.5% 39%; /* #5c5f6b · exodus-muted, so fields clear 3:1 */
+    --ring: 217.7 70.5% 52.2%; /* #2f6fdb · exodus-blue-deep */
+    --card-border: 68.6 9.9% 86.1%; /* #dedfd8 · exodus-rule */
+    --card-border-tint: 216.7 83.8% 61.4%; /* #4a8aef · exodus-blue */
+    --field-card: 216 78.9% 96.3%; /* #eef4fd · exodus-blue-tint */
+    --field-card-border: 216.7 83.8% 61.4%; /* #4a8aef · exodus-blue */
+    --field-card-foreground: 0 0% 3.9%; /* #0a0a0a · exodus-ink */
+    --widget: 0 0% 100%; /* #ffffff · exodus-white */
+    --widget-foreground: 0 0% 3.9%; /* #0a0a0a · exodus-ink */
+
+    --font-sans: "Open Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font-display: "Bebas Neue", "Oswald", Impact, "Arial Narrow", sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+
+    --radius: 0rem; /* corners are square, everywhere */
+  }
+
+  .dark {
+    --background: 240 4.8% 4.1%; /* #0a0a0b · exodus-black */
+    --foreground: 60 13.3% 94.1%; /* #f2f2ee · exodus-black-ink */
+    --card: 240 5.3% 7.5%; /* #121214 · exodus-black-surface */
+    --card-foreground: 60 13.3% 94.1%; /* #f2f2ee · exodus-black-ink */
+    --popover: 240 5.9% 10%; /* #18181b · exodus-black-elev */
+    --popover-foreground: 60 13.3% 94.1%; /* #f2f2ee · exodus-black-ink */
+    --primary: 60 13.3% 94.1%; /* #f2f2ee · btn-bg (exodus-black-ink) */
+    --primary-foreground: 240 4.8% 4.1%; /* #0a0a0b · btn-ink (exodus-black) */
+    --secondary: 240 5.9% 10%; /* #18181b · exodus-black-elev */
+    --secondary-foreground: 60 13.3% 94.1%; /* #f2f2ee · exodus-black-ink */
+    --muted: 240 5.9% 10%; /* #18181b · exodus-black-elev */
+    --muted-foreground: 60 3.4% 59.4%; /* #9b9b94 · exodus-black-muted */
+    --accent: 216.7 83.8% 61.4%; /* #4a8aef · exodus-blue: the label clears 4.5:1 */
+    --accent-foreground: 240 4.8% 4.1%; /* #0a0a0b · exodus-black */
+    --destructive: 0 57.7% 56.5%; /* #d05050 · exodus-bad-dark */
+    --destructive-foreground: 240 4.8% 4.1%; /* #0a0a0b · exodus-black */
+    --success: 144.6 48.1% 47.6%; /* #3fb46f · exodus-ok-dark */
+    --success-foreground: 240 4.8% 4.1%; /* #0a0a0b · exodus-black */
+    --warning: 38 72.6% 55.7%; /* #e0a43c · exodus-warn-dark */
+    --border: 240 5% 15.7%; /* #26262a · exodus-black-rule */
+    --input: 60 3.4% 59.4%; /* #9b9b94 · exodus-black-muted */
+    --ring: 217.8 77.3% 70.6%; /* #7aa5ee · exodus-blue-soft */
+    --card-border: 240 5% 15.7%; /* #26262a · exodus-black-rule */
+    --card-border-tint: 217.7 70.5% 52.2%; /* #2f6fdb · exodus-blue-deep */
+    --field-card: 217.7 70.5% 52.2% / 0.16; /* #2f6fdb at 16% · accent-tint on black */
+    --field-card-border: 217.7 70.5% 52.2%; /* #2f6fdb · exodus-blue-deep */
+    --field-card-foreground: 60 13.3% 94.1%; /* #f2f2ee · exodus-black-ink */
+    --widget: 240 5.3% 7.5%; /* #121214 · exodus-black-surface */
+    --widget-foreground: 60 13.3% 94.1%; /* #f2f2ee · exodus-black-ink */
+  }
+}

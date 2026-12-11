@@ -274,7 +274,7 @@ test.describe
       // Admin banner should show UNAUTHORIZED message (takes precedence over EXPIRED)
       await expect(page.getByText('Invalid License Type')).toBeVisible();
       await expect(
-        page.getByText('Your Documenso instance is using features that are not part of your license.'),
+        page.getByText('Your Sign. instance is using features that are not part of your license.'),
       ).toBeVisible();
     });
 
@@ -302,7 +302,7 @@ test.describe
       // Admin banner should show UNAUTHORIZED message
       await expect(page.getByText('Invalid License Type')).toBeVisible();
       await expect(
-        page.getByText('Your Documenso instance is using features that are not part of your license.'),
+        page.getByText('Your Sign. instance is using features that are not part of your license.'),
       ).toBeVisible();
 
       // Should have the "See Documentation" link
@@ -338,7 +338,7 @@ test.describe
       // Admin banner should show Invalid License Type message (unauthorized flag is set)
       await expect(page.getByText('Invalid License Type')).toBeVisible();
       await expect(
-        page.getByText('Your Documenso instance is using features that are not part of your license.'),
+        page.getByText('Your Sign. instance is using features that are not part of your license.'),
       ).toBeVisible();
 
       // Should have the "See Documentation" link

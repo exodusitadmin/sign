@@ -1,4 +1,3 @@
-import LogoIcon from '@documenso/assets/logo_icon.png';
 import { useOptionalSession } from '@documenso/lib/client-only/providers/session';
 import { cn } from '@documenso/ui/lib/utils';
 import { Button } from '@documenso/ui/primitives/button';
@@ -10,7 +9,9 @@ import { isRouteErrorResponse, Link, Outlet } from 'react-router';
 
 import { Header as AuthenticatedHeader } from '~/components/general/app-header';
 import { BrandingLogo } from '~/components/general/branding-logo';
+import { BrandingLogoIcon } from '~/components/general/branding-logo-icon';
 import { GenericErrorLayout } from '~/components/general/generic-error-layout';
+import { ProductFooter } from '~/components/general/product-footer';
 import { appMetaTags } from '~/utils/meta';
 
 import type { Route } from './+types/_layout';
@@ -52,13 +53,7 @@ export default function PublicProfileLayout() {
             >
               <BrandingLogo className="hidden h-6 w-auto sm:block" />
 
-              <img
-                src={LogoIcon}
-                alt="Documenso Logo"
-                width={48}
-                height={48}
-                className="h-10 w-auto sm:hidden dark:invert"
-              />
+              <BrandingLogoIcon className="h-10 w-10 sm:hidden" />
             </Link>
 
             <div className="flex flex-row items-center justify-center">
@@ -91,6 +86,8 @@ export default function PublicProfileLayout() {
       <main className="my-8 px-4 md:my-12 md:px-8">
         <Outlet />
       </main>
+
+      <ProductFooter showContact />
     </div>
   );
 }

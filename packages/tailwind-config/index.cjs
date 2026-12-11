@@ -10,6 +10,8 @@ module.exports = {
     extend: {
       fontFamily: {
         sans: ['var(--font-sans)', ...fontFamily.sans],
+        display: ['var(--font-display)', 'Oswald', 'Impact', 'Arial Narrow', ...fontFamily.sans],
+        mono: ['var(--font-mono)', ...fontFamily.mono],
         signature: ['var(--font-signature)'],
         noto: ['var(--font-noto)'],
       },
@@ -37,6 +39,10 @@ module.exports = {
         },
         warning: {
           DEFAULT: 'hsl(var(--warning))',
+        },
+        success: {
+          DEFAULT: 'hsl(var(--success))',
+          foreground: 'hsl(var(--success-foreground))',
         },
         destructive: {
           DEFAULT: 'hsl(var(--destructive))',
@@ -68,18 +74,18 @@ module.exports = {
           foreground: 'hsl(var(--widget-foreground))',
         },
         documenso: {
-          DEFAULT: '#A2E771',
-          50: '#FFFFFF',
-          100: '#FDFFFD',
-          200: '#E7F9DA',
-          300: '#D0F3B7',
-          400: '#B9ED94',
-          500: '#A2E771',
-          600: '#83DF41',
-          700: '#66C622',
-          800: '#4D9619',
-          900: '#356611',
-          950: '#284E0D',
+          DEFAULT: '#4a8aef',
+          50: '#f3f7fe',
+          100: '#e7f0fd',
+          200: '#d4e4fb',
+          300: '#a8c8f6',
+          400: '#7aabf0',
+          500: '#4a8aef',
+          600: '#2f6fdb',
+          700: '#2459b8',
+          800: '#1d4694',
+          900: '#1a3a78',
+          950: '#102448',
         },
         dawn: {
           DEFAULT: '#aaa89f',
@@ -123,12 +129,12 @@ module.exports = {
         'gradient-conic': 'conic-gradient(from 180deg at 50% 50%, var(--tw-gradient-stops))',
       },
       borderRadius: {
-        DEFAULT: 'calc(var(--radius) - 3px)',
-        '2xl': 'calc(var(--radius) + 4px)',
-        xl: 'calc(var(--radius) + 2px)',
+        DEFAULT: 'var(--radius)',
+        '2xl': 'var(--radius)',
+        xl: 'var(--radius)',
         lg: 'var(--radius)',
-        md: 'calc(var(--radius) - 2px)',
-        sm: 'calc(var(--radius) - 4px)',
+        md: 'var(--radius)',
+        sm: 'var(--radius)',
       },
       keyframes: {
         'accordion-down': {

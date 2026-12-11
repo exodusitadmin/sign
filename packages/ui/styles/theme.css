@@ -5,47 +5,51 @@
 @layer base {
   :root,
   .dark-mode-disabled {
-    --background: 0 0% 100%;
-    --foreground: 222.2 47.4% 11.2%;
+    /* Sign. tokens. Source of truth: assets/brand/tokens/sign-tokens.css */
+    --background: 60 23.1% 97.5%;
+    --foreground: 0 0% 3.9%;
 
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
+    --muted: 60 13.3% 94.1%;
+    --muted-foreground: 228 7.5% 39%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 222.2 47.4% 11.2%;
+    --popover-foreground: 0 0% 3.9%;
 
     --card: 0 0% 100%;
-    --card-border: 214.3 31.8% 91.4%;
-    --card-border-tint: 112 205 159;
-    --card-foreground: 222.2 47.4% 11.2%;
+    --card-border: 68.6 9.9% 86.1%;
+    --card-border-tint: 216.7 83.8% 61.4%;
+    --card-foreground: 0 0% 3.9%;
 
-    --field-card: 95 74% 90%;
-    --field-card-border: 95.08 71.08% 67.45%;
-    --field-card-foreground: 222.2 47.4% 11.2%;
+    --field-card: 216 78.9% 96.3%;
+    --field-card-border: 216.7 83.8% 61.4%;
+    --field-card-foreground: 0 0% 3.9%;
 
-    --widget: 0 0% 97%;
-    --widget-foreground: 0 0% 95%;
+    --widget: 0 0% 100%;
+    --widget-foreground: 0 0% 3.9%;
 
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
+    --border: 68.6 9.9% 86.1%;
+    --input: 228 7.5% 39%;
 
-    --primary: 95.08 71.08% 67.45%;
-    --primary-foreground: 95.08 71.08% 10%;
+    --primary: 0 0% 3.9%;
+    --primary-foreground: 0 0% 100%;
 
-    --secondary: 210 40% 96.1%;
-    --secondary-foreground: 222.2 47.4% 11.2%;
+    --secondary: 60 13.3% 94.1%;
+    --secondary-foreground: 0 0% 3.9%;
 
-    --accent: 210 40% 96.1%;
-    --accent-foreground: 222.2 47.4% 11.2%;
+    --accent: 216.7 83.8% 61.4%;
+    --accent-foreground: 0 0% 3.9%;
 
-    --destructive: 0 100% 50%;
-    --destructive-foreground: 210 40% 98%;
+    --destructive: 0 46.8% 43.5%;
+    --destructive-foreground: 0 0% 100%;
 
-    --ring: 95.08 71.08% 67.45%;
+    --success: 143.8 47% 32.5%;
+    --success-foreground: 0 0% 100%;
 
-    --radius: 0.5rem;
+    --ring: 217.7 70.5% 52.2%;
 
-    --warning: 54 96% 45%;
+    --radius: 0rem;
+
+    --warning: 37.1 69.2% 35.7%;
 
     --gold: 47.9 95.8% 53.1%;
 
@@ -82,18 +86,18 @@
     --new-white-800: 0, 0%, 90%;
     --new-white-900: 0, 0%, 100%;
 
-    /* Primary - Green */
-    --new-primary-50: 98, 73%, 97%;
-    --new-primary-100: 95, 73%, 94%;
-    --new-primary-200: 94, 70%, 87%;
-    --new-primary-300: 95, 71%, 81%;
-    --new-primary-400: 95, 71%, 74%;
-    --new-primary-500: 95, 71%, 67%;
-    --new-primary-600: 95, 71%, 54%;
-    --new-primary-700: 95, 71%, 41%;
-    --new-primary-800: 95, 71%, 27%;
-    --new-primary-900: 95, 72%, 14%;
-    --new-primary-950: 95, 72%, 7%;
+    /* Primary - Exodus blue. Class names stay; the green scale is gone. */
+    --new-primary-50: 217, 80%, 97%;
+    --new-primary-100: 217, 78%, 94%;
+    --new-primary-200: 217, 75%, 88%;
+    --new-primary-300: 217, 72%, 78%;
+    --new-primary-400: 217, 75%, 68%;
+    --new-primary-500: 216.7, 83.8%, 61.4%;
+    --new-primary-600: 217.7, 70.5%, 52.2%;
+    --new-primary-700: 217, 65%, 42%;
+    --new-primary-800: 217, 60%, 32%;
+    --new-primary-900: 217, 55%, 22%;
+    --new-primary-950: 217, 50%, 12%;
 
     /* Secondary - Info */
     --new-info-50: 210, 54%, 95%;
@@ -138,53 +142,60 @@
     --new-surface-black: 0, 0%, 0%;
     --new-surface-white: 0, 0%, 91%;
 
-    --envelope-editor-background: 210 40% 98.04%;
+    --envelope-editor-background: 60 23.1% 97.5%;
   }
 
   .dark:not(.dark-mode-disabled) {
-    --background: 0 0% 14.9%;
-    --foreground: 0 0% 97%;
+    --background: 240 4.8% 4.1%;
+    --foreground: 60 13.3% 94.1%;
 
-    --muted: 0 0% 23.4%;
-    --muted-foreground: 0 0% 85%;
+    --muted: 240 5.9% 10%;
+    --muted-foreground: 60 3.4% 59.4%;
 
-    --popover: 0 0% 14.9%;
-    --popover-foreground: 0 0% 90%;
+    --popover: 240 5.9% 10%;
+    --popover-foreground: 60 13.3% 94.1%;
 
-    --card: 0 0% 14.9%;
-    --card-border: 0 0% 27.9%;
-    --card-border-tint: 112 205 159;
-    --card-foreground: 0 0% 95%;
+    --card: 240 5.3% 7.5%;
+    --card-border: 240 5% 15.7%;
+    --card-border-tint: 217.7 70.5% 52.2%;
+    --card-foreground: 60 13.3% 94.1%;
 
-    --widget: 0 0% 14.9%;
-    --widget-foreground: 0 0% 18%;
+    --field-card: 217.7 70.5% 52.2% / 0.16;
+    --field-card-border: 217.7 70.5% 52.2%;
+    --field-card-foreground: 60 13.3% 94.1%;
 
-    --border: 0 0% 27.9%;
-    --input: 0 0% 27.9%;
+    --widget: 240 5.3% 7.5%;
+    --widget-foreground: 60 13.3% 94.1%;
 
-    --field-border: 214.3 31.8% 91.4%;
+    --border: 240 5% 15.7%;
+    --input: 60 3.4% 59.4%;
 
-    --primary: 95.08 71.08% 67.45%;
-    --primary-foreground: 95.08 71.08% 10%;
+    --field-border: 240 5% 15.7%;
 
-    --secondary: 0 0% 23.4%;
-    --secondary-foreground: 95.08 71.08% 67.45%;
+    --primary: 60 13.3% 94.1%;
+    --primary-foreground: 240 4.8% 4.1%;
 
-    --accent: 0 0% 27.9%;
-    --accent-foreground: 95.08 71.08% 67.45%;
+    --secondary: 240 5.9% 10%;
+    --secondary-foreground: 60 13.3% 94.1%;
 
-    --destructive: 0 87% 62%;
-    --destructive-foreground: 0 0% 98%;
+    --accent: 216.7 83.8% 61.4%;
+    --accent-foreground: 240 4.8% 4.1%;
 
-    --ring: 95.08 71.08% 67.45%;
+    --destructive: 0 57.7% 56.5%;
+    --destructive-foreground: 240 4.8% 4.1%;
 
-    --radius: 0.5rem;
+    --success: 144.6 48.1% 47.6%;
+    --success-foreground: 240 4.8% 4.1%;
 
-    --warning: 54 96% 45%;
+    --ring: 217.8 77.3% 70.6%;
+
+    --radius: 0rem;
+
+    --warning: 38 72.6% 55.7%;
 
     --gold: 47.9 95.8% 53.1%;
 
-    --envelope-editor-background: 0 0% 14.9%;
+    --envelope-editor-background: 240 4.8% 4.1%;
   }
 }
 
@@ -195,7 +206,18 @@
 
   body {
     @apply bg-background text-foreground;
+    font-family: var(--font-sans);
     font-variant-ligatures: common-ligatures contextual;
+  }
+}
+
+@media print {
+  html.dark .sign-lockup-dark {
+    display: none;
+  }
+
+  html.dark .sign-lockup-light {
+    display: inline-block;
   }
 }
 

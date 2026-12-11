@@ -163,7 +163,7 @@ export const templates: Record<string, TemplateDefinition> = {
     fields: {
       recipientName: recipientNameField,
       documentName: documentNameField,
-      documentUrl: { type: 'text', label: 'Document URL', default: 'https://documenso.com' },
+      documentUrl: { type: 'text', label: 'Document URL', default: 'https://sign.ehg.llc' },
       rejectionReason: {
         type: 'textarea',
         label: 'Rejection reason',
@@ -258,7 +258,7 @@ export const templates: Record<string, TemplateDefinition> = {
     component: OrganisationInviteEmailTemplate,
     fields: {
       senderName: { type: 'text', label: 'Sender name', default: 'Lucas Smith' },
-      organisationName: { type: 'text', label: 'Organisation name', default: 'Documenso' },
+      organisationName: { type: 'text', label: 'Organisation name', default: 'Exodus IT' },
     },
   },
   'organisation-join': {
@@ -267,7 +267,7 @@ export const templates: Record<string, TemplateDefinition> = {
     component: OrganisationJoinEmailTemplate,
     fields: {
       memberName: { type: 'text', label: 'Member name', default: 'Lucas Smith' },
-      organisationName: { type: 'text', label: 'Organisation name', default: 'Documenso' },
+      organisationName: { type: 'text', label: 'Organisation name', default: 'Exodus IT' },
     },
   },
   'organisation-leave': {
@@ -276,7 +276,7 @@ export const templates: Record<string, TemplateDefinition> = {
     component: OrganisationLeaveEmailTemplate,
     fields: {
       memberName: { type: 'text', label: 'Member name', default: 'Lucas Smith' },
-      organisationName: { type: 'text', label: 'Organisation name', default: 'Documenso' },
+      organisationName: { type: 'text', label: 'Organisation name', default: 'Exodus IT' },
     },
   },
   'organisation-delete': {
@@ -284,7 +284,7 @@ export const templates: Record<string, TemplateDefinition> = {
     group: 'Organisations',
     component: OrganisationDeleteEmailTemplate,
     fields: {
-      organisationName: { type: 'text', label: 'Organisation name', default: 'Documenso' },
+      organisationName: { type: 'text', label: 'Organisation name', default: 'Exodus IT' },
     },
   },
   'organisation-limit-alert': {
@@ -292,7 +292,7 @@ export const templates: Record<string, TemplateDefinition> = {
     group: 'Organisations',
     component: OrganisationLimitAlertEmailTemplate,
     fields: {
-      organisationName: { type: 'text', label: 'Organisation name', default: 'Documenso' },
+      organisationName: { type: 'text', label: 'Organisation name', default: 'Exodus IT' },
     },
   },
   'organisation-account-link-confirmation': {
@@ -300,7 +300,7 @@ export const templates: Record<string, TemplateDefinition> = {
     group: 'Organisations',
     component: OrganisationAccountLinkConfirmationTemplate,
     fields: {
-      organisationName: { type: 'text', label: 'Organisation name', default: 'Documenso' },
+      organisationName: { type: 'text', label: 'Organisation name', default: 'Exodus IT' },
     },
   },
 
@@ -310,7 +310,7 @@ export const templates: Record<string, TemplateDefinition> = {
     group: 'Teams',
     component: ConfirmTeamEmailTemplate,
     fields: {
-      teamName: { type: 'text', label: 'Team name', default: 'Documenso' },
+      teamName: { type: 'text', label: 'Team name', default: 'Exodus IT' },
     },
   },
   'team-delete': {
@@ -324,7 +324,7 @@ export const templates: Record<string, TemplateDefinition> = {
     group: 'Teams',
     component: TeamEmailRemovedTemplate,
     fields: {
-      teamName: { type: 'text', label: 'Team name', default: 'Documenso' },
+      teamName: { type: 'text', label: 'Team name', default: 'Exodus IT' },
       teamEmail: { type: 'text', label: 'Team email', default: 'team@documenso.com' },
     },
   },
@@ -338,7 +338,7 @@ export const templates: Record<string, TemplateDefinition> = {
       confirmationLink: {
         type: 'text',
         label: 'Confirmation link',
-        default: 'https://documenso.com/confirm',
+        default: 'https://sign.ehg.llc/confirm',
       },
     },
   },
@@ -350,7 +350,7 @@ export const templates: Record<string, TemplateDefinition> = {
       resetPasswordLink: {
         type: 'text',
         label: 'Reset link',
-        default: 'https://documenso.com/reset',
+        default: 'https://sign.ehg.llc/reset',
       },
     },
   },
@@ -385,7 +385,7 @@ export const templates: Record<string, TemplateDefinition> = {
       resetPasswordLink: {
         type: 'text',
         label: 'Reset link',
-        default: 'https://documenso.com/reset',
+        default: 'https://sign.ehg.llc/reset',
       },
     },
   },
