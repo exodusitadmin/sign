@@ -65,8 +65,9 @@ export const FIELD_GROUP_SHARED_META_DEFAULTS: Record<FieldType, Readonly<Record
   [FieldType.CHECKBOX]: { ...BASE_SHARED_META_DEFAULTS, validationRule: '', validationLength: 0 },
   [FieldType.RADIO]: BASE_SHARED_META_DEFAULTS,
   [FieldType.DROPDOWN]: { ...BASE_SHARED_META_DEFAULTS, values: null, defaultValue: '' },
-  [FieldType.NAME]: BASE_SHARED_META_DEFAULTS,
-  [FieldType.EMAIL]: BASE_SHARED_META_DEFAULTS,
+  // Missing `required` means required. `false` is a real optional setting, not an empty one.
+  [FieldType.NAME]: { ...BASE_SHARED_META_DEFAULTS, required: true },
+  [FieldType.EMAIL]: { ...BASE_SHARED_META_DEFAULTS, required: true },
   [FieldType.SIGNATURE]: {},
   [FieldType.FREE_SIGNATURE]: {},
   [FieldType.INITIALS]: {},

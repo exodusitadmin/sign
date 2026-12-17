@@ -2,6 +2,7 @@ import { DEFAULT_DOCUMENT_DATE_FORMAT } from '@documenso/lib/constants/date-form
 import { DEFAULT_DOCUMENT_TIME_ZONE } from '@documenso/lib/constants/time-zones';
 import { DOCUMENT_AUDIT_LOG_TYPE, RECIPIENT_DIFF_TYPE } from '@documenso/lib/types/document-audit-logs';
 import type { RequestMetadata } from '@documenso/lib/universal/extract-request-metadata';
+import { isUninsertedRequiredDateField } from '@documenso/lib/utils/advanced-fields-helpers';
 import { createDocumentAuditLogData } from '@documenso/lib/utils/document-audit-logs';
 import { assertRecipientFieldsComplete } from '@documenso/lib/utils/signing-items';
 import { prisma } from '@documenso/prisma';
@@ -148,8 +149,8 @@ export const completeDocumentWithToken = async ({
       },
     });
 
-    // This should be scoped to the current recipient.
-    const uninsertedDateFields = fields.filter((field) => field.type === FieldType.DATE && !field.inserted);
+    // Optional dates the recipient left blank stay blank.
+    const uninsertedDateFields = fields.filter((field) => isUninsertedRequiredDateField(field));
 
     let recipientName = lockedRecipient.name;
     let recipientEmail = lockedRecipient.email;
@@ -180,7 +181,7 @@ export const completeDocumentWithToken = async ({
       });
     }
 
-    // Auto-insert all un-inserted date fields for V2 envelopes at completion time.
+    // Auto-insert uninserted required date fields for V2 envelopes at completion time.
     if (envelope.internalVersion === 2 && uninsertedDateFields.length > 0) {
       const formattedDate = DateTime.now()
         .setZone(envelope.documentMeta?.timezone ?? DEFAULT_DOCUMENT_TIME_ZONE)
@@ -229,15 +230,17 @@ export const completeDocumentWithToken = async ({
       });
 
       // Update the local fields array so the subsequent validation check passes.
+      const uninsertedDateFieldIds = new Set(uninsertedDateFields.map((field) => field.id));
+
       fields = fields.map((field) => {
-        if (field.type === FieldType.DATE && !field.inserted) {
-          return {
-            ...field,
-            ...newDateFieldValues,
-          };
+        if (!uninsertedDateFieldIds.has(field.id)) {
+          return field;
         }
 
-        return field;
+        return {
+          ...field,
+          ...newDateFieldValues,
+        };
       });
     }
 

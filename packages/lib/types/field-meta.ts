@@ -339,6 +339,7 @@ export const FIELD_DATE_META_DEFAULT_VALUES: TDateFieldMeta = {
   fontSize: DEFAULT_FIELD_FONT_SIZE,
   textAlign: 'left',
   overflow: DEFAULT_DATE_OVERFLOW_MODE,
+  required: true,
 };
 
 export const FIELD_TEXT_META_DEFAULT_VALUES: TTextFieldMeta = {
@@ -366,12 +367,14 @@ export const FIELD_INITIALS_META_DEFAULT_VALUES: TInitialsFieldMeta = {
   type: 'initials',
   fontSize: DEFAULT_FIELD_FONT_SIZE,
   textAlign: 'left',
+  required: true,
 };
 
 export const FIELD_NAME_META_DEFAULT_VALUES: TNameFieldMeta = {
   type: 'name',
   fontSize: DEFAULT_FIELD_FONT_SIZE,
   textAlign: 'left',
+  required: true,
 };
 
 export const FIELD_EMAIL_META_DEFAULT_VALUES: TEmailFieldMeta = {
@@ -379,6 +382,7 @@ export const FIELD_EMAIL_META_DEFAULT_VALUES: TEmailFieldMeta = {
   fontSize: DEFAULT_FIELD_FONT_SIZE,
   textAlign: 'left',
   overflow: DEFAULT_EMAIL_OVERFLOW_MODE,
+  required: true,
 };
 
 export const FIELD_RADIO_META_DEFAULT_VALUES: TRadioFieldMeta = {
@@ -414,6 +418,7 @@ export const FIELD_SIGNATURE_META_DEFAULT_VALUES: TSignatureFieldMeta = {
   type: 'signature',
   fontSize: DEFAULT_SIGNATURE_TEXT_FONT_SIZE,
   overflow: DEFAULT_SIGNATURE_OVERFLOW_MODE,
+  required: true,
 };
 
 export const FIELD_META_DEFAULT_VALUES: Record<FieldType, TFieldMetaSchema> = {

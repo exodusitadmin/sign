@@ -5,6 +5,8 @@ import { Label } from '@documenso/ui/primitives/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@documenso/ui/primitives/select';
 import { Trans, useLingui } from '@lingui/react/macro';
 
+import { FieldRequiredSwitch } from './field-required-switch';
+
 type EmailFieldAdvancedSettingsProps = {
   fieldState: EmailFieldMeta;
   handleFieldChange: (key: keyof EmailFieldMeta, value: string | boolean) => void;
@@ -66,6 +68,11 @@ export const EmailFieldAdvancedSettings = ({
           </SelectContent>
         </Select>
       </div>
+
+      <FieldRequiredSwitch
+        checked={fieldState.required}
+        onCheckedChange={(checked) => handleFieldChange('required', checked)}
+      />
     </div>
   );
 };

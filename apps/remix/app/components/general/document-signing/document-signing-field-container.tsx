@@ -1,5 +1,6 @@
 import type { TRecipientActionAuth } from '@documenso/lib/types/document-auth';
 import { ZFieldMetaSchema } from '@documenso/lib/types/field-meta';
+import { isRequiredField } from '@documenso/lib/utils/advanced-fields-helpers';
 import type { FieldWithSignature } from '@documenso/prisma/types/field-with-signature';
 import { FieldRootContainer } from '@documenso/ui/components/field/field';
 import { getRecipientColorStyles } from '@documenso/ui/lib/recipient-colors';
@@ -118,6 +119,12 @@ export const DocumentSigningFieldContainer = ({
 
   return (
     <FieldRootContainer color={getRecipientColorStyles(field.fieldMeta?.readOnly ? 'readOnly' : 0)} field={field}>
+      {!field.inserted && !loading && !readOnlyField && !isRequiredField(field) && (
+        <span className="pointer-events-none absolute -top-4 right-0 z-20 rounded-sm bg-background px-1 font-medium text-[8px] text-muted-foreground leading-none">
+          <Trans>Optional</Trans>
+        </span>
+      )}
+
       {!field.inserted && !loading && !readOnlyField && (
         <button
           type="submit"

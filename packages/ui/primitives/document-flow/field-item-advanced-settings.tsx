@@ -1,10 +1,12 @@
 import { useAutoSave } from '@documenso/lib/client-only/hooks/use-autosave';
+import { DEFAULT_SIGNATURE_TEXT_FONT_SIZE } from '@documenso/lib/constants/pdf';
 import {
   type TBaseFieldMeta as BaseFieldMeta,
   type TCheckboxFieldMeta as CheckboxFieldMeta,
   type TDateFieldMeta as DateFieldMeta,
   DEFAULT_DATE_OVERFLOW_MODE,
   DEFAULT_EMAIL_OVERFLOW_MODE,
+  DEFAULT_SIGNATURE_OVERFLOW_MODE,
   type TDropdownFieldMeta as DropdownFieldMeta,
   type TEmailFieldMeta as EmailFieldMeta,
   type TFieldMetaSchema as FieldMeta,
@@ -12,6 +14,7 @@ import {
   type TNameFieldMeta as NameFieldMeta,
   type TNumberFieldMeta as NumberFieldMeta,
   type TRadioFieldMeta as RadioFieldMeta,
+  type TSignatureFieldMeta as SignatureFieldMeta,
   type TTextFieldMeta as TextFieldMeta,
   ZFieldMetaSchema,
 } from '@documenso/lib/types/field-meta';
@@ -39,6 +42,7 @@ import { InitialsFieldAdvancedSettings } from './field-items-advanced-settings/i
 import { NameFieldAdvancedSettings } from './field-items-advanced-settings/name-field';
 import { NumberFieldAdvancedSettings } from './field-items-advanced-settings/number-field';
 import { RadioFieldAdvancedSettings } from './field-items-advanced-settings/radio-field';
+import { SignatureFieldAdvancedSettings } from './field-items-advanced-settings/signature-field';
 import { TextFieldAdvancedSettings } from './field-items-advanced-settings/text-field';
 
 export type FieldAdvancedSettingsProps = {
@@ -62,21 +66,31 @@ export type FieldMetaKeys =
   | keyof InitialsFieldMeta
   | keyof NameFieldMeta
   | keyof EmailFieldMeta
-  | keyof DateFieldMeta;
+  | keyof DateFieldMeta
+  | keyof SignatureFieldMeta;
 
 const getDefaultState = (fieldType: FieldType): FieldMeta => {
   switch (fieldType) {
+    case FieldType.SIGNATURE:
+      return {
+        type: 'signature',
+        fontSize: DEFAULT_SIGNATURE_TEXT_FONT_SIZE,
+        overflow: DEFAULT_SIGNATURE_OVERFLOW_MODE,
+        required: true,
+      };
     case FieldType.INITIALS:
       return {
         type: 'initials',
         fontSize: 14,
         textAlign: 'left',
+        required: true,
       };
     case FieldType.NAME:
       return {
         type: 'name',
         fontSize: 14,
         textAlign: 'left',
+        required: true,
       };
     case FieldType.EMAIL:
       return {
@@ -84,6 +98,7 @@ const getDefaultState = (fieldType: FieldType): FieldMeta => {
         fontSize: 14,
         textAlign: 'left',
         overflow: DEFAULT_EMAIL_OVERFLOW_MODE,
+        required: true,
       };
     case FieldType.DATE:
       return {
@@ -91,6 +106,7 @@ const getDefaultState = (fieldType: FieldType): FieldMeta => {
         fontSize: 14,
         textAlign: 'left',
         overflow: DEFAULT_DATE_OVERFLOW_MODE,
+        required: true,
       };
     case FieldType.TEXT:
       return {
@@ -256,6 +272,9 @@ export const FieldAdvancedSettings = forwardRef<HTMLDivElement, FieldAdvancedSet
             ))}
 
           {match(field.type)
+            .with(FieldType.SIGNATURE, () => (
+              <SignatureFieldAdvancedSettings fieldState={fieldState} handleFieldChange={handleFieldChange} />
+            ))
             .with(FieldType.INITIALS, () => (
               <InitialsFieldAdvancedSettings
                 fieldState={fieldState}

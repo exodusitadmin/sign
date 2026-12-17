@@ -8,6 +8,7 @@ import { calculateOverflowLayout } from './calculate-overflow-layout';
 import { createFieldHoverInteraction, upsertFieldGroup, upsertFieldRect } from './field-generic-items';
 import type { FieldToRender, RenderFieldElementOptions } from './field-renderer';
 import { calculateFieldPosition } from './field-renderer';
+import { getSignatureExportText } from './signature-export-text';
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 let SkiaImage: any;
@@ -155,8 +156,29 @@ const createFieldSignature = (field: FieldToRender, options: RenderFieldElementO
     }
   }
 
+  // Handle export mode. Unfilled signatures, including optional ones, stamp nothing.
+  if (mode === 'export') {
+    if (field.inserted && !signature) {
+      throw new AppError('MISSING_SIGNATURE');
+    }
+
+    if (field.inserted && signature?.signatureImageAsBase64) {
+      return {
+        node: createSignatureImage(signature.signatureImageAsBase64, fieldWidth, fieldHeight),
+        isImageSignature: true,
+        isLabel: false,
+      };
+    }
+
+    textToRender = getSignatureExportText({
+      inserted: field.inserted,
+      typedSignature: signature?.typedSignature,
+      fieldTypeName,
+    });
+  }
+
   // Handle sign mode.
-  if (mode === 'sign' || mode === 'export') {
+  if (mode === 'sign') {
     textToRender = fieldTypeName;
 
     if (field.inserted && !signature) {

@@ -11,11 +11,12 @@ import { useEffect } from 'react';
 import { useForm, useWatch } from 'react-hook-form';
 import type { z } from 'zod';
 
-import { EditorGenericFontSizeField } from './editor-field-generic-field-forms';
+import { EditorGenericFontSizeField, EditorGenericRequiredField } from './editor-field-generic-field-forms';
 
 const ZSignatureFieldFormSchema = ZSignatureFieldMeta.pick({
   fontSize: true,
   overflow: true,
+  required: true,
 });
 
 type TSignatureFieldFormSchema = z.infer<typeof ZSignatureFieldFormSchema>;
@@ -37,6 +38,7 @@ export const EditorFieldSignatureForm = ({
     defaultValues: {
       overflow: value.overflow || FIELD_SIGNATURE_META_DEFAULT_VALUES.overflow,
       fontSize: value.fontSize || DEFAULT_SIGNATURE_TEXT_FONT_SIZE,
+      required: value.required ?? true,
     },
   });
 
@@ -68,6 +70,8 @@ export const EditorFieldSignatureForm = ({
               <Trans>The typed signature font size</Trans>
             </p>
           </div>
+
+          <EditorGenericRequiredField formControl={form.control} />
         </fieldset>
       </form>
     </Form>

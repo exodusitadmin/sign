@@ -236,6 +236,27 @@ describe('hasIncompleteFields', () => {
     expect(hasIncompleteFields(1, [brokenRuleCheckbox('A,B')])).toBe(false);
     expect(hasIncompleteFields(1, [createField({ id: 2, type: FieldType.SIGNATURE })])).toBe(true);
   });
+
+  it('lets a recipient finish when an optional initials field is left blank', () => {
+    const fields = [
+      createField({
+        id: 1,
+        type: FieldType.INITIALS,
+        fieldMeta: { type: 'initials', required: false },
+      }),
+      createField({ id: 2, type: FieldType.SIGNATURE, inserted: true }),
+    ];
+
+    expect(hasIncompleteFields(2, fields)).toBe(false);
+    expect(hasIncompleteFields(1, fields)).toBe(false);
+  });
+
+  it('still blocks completion when initials are required and blank', () => {
+    const fields = [createField({ id: 1, type: FieldType.INITIALS, fieldMeta: { type: 'initials' } })];
+
+    expect(hasIncompleteFields(2, fields)).toBe(true);
+    expect(hasIncompleteFields(1, fields)).toBe(true);
+  });
 });
 
 describe('getSigningItemPendingFields', () => {

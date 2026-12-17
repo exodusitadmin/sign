@@ -81,8 +81,21 @@ export const parseFieldMetaFromPlaceholder = (
   rawFieldMeta: Record<string, string>,
   fieldType: FieldType,
 ): Record<string, unknown> | undefined => {
-  if (fieldType === FieldType.SIGNATURE || fieldType === FieldType.FREE_SIGNATURE) {
+  if (fieldType === FieldType.FREE_SIGNATURE) {
     return;
+  }
+
+  // Signature placeholders historically ignored metadata. `required` is the one setting
+  // authors need, so an optional signature can be declared in the PDF text.
+  if (fieldType === FieldType.SIGNATURE) {
+    if (rawFieldMeta.required === undefined) {
+      return;
+    }
+
+    return {
+      type: 'signature',
+      required: rawFieldMeta.required === 'true',
+    };
   }
 
   if (Object.keys(rawFieldMeta).length === 0) {

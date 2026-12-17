@@ -7,6 +7,24 @@ import { calculateFieldPosition } from './field-renderer';
 
 export const konvaTextFontFamily =
   '"Noto Sans", "Noto Sans Japanese", "Noto Sans Chinese", "Noto Sans Korean", sans-serif';
+
+/**
+ * Draws a small "Optional" label above a signing field the recipient may skip.
+ */
+export const addOptionalSigningLabel = (fieldGroup: Konva.Group, renderId: string, label: string) => {
+  fieldGroup.add(
+    new Konva.Text({
+      id: `${renderId}-optional`,
+      name: 'field-optional-label',
+      text: label,
+      fontSize: 10,
+      fontFamily: konvaTextFontFamily,
+      fill: '#6b7280',
+      y: -14,
+      listening: false,
+    }),
+  );
+};
 export const konvaTextFill = 'black';
 
 export const FIELD_SPINNER_NAME = 'loading-spinner-group';
