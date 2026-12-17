@@ -10,11 +10,16 @@ import { useEffect } from 'react';
 import { useForm, useWatch } from 'react-hook-form';
 import type { z } from 'zod';
 
-import { EditorGenericFontSizeField, EditorGenericTextAlignField } from './editor-field-generic-field-forms';
+import {
+  EditorGenericFontSizeField,
+  EditorGenericRequiredField,
+  EditorGenericTextAlignField,
+} from './editor-field-generic-field-forms';
 
 const ZNameFieldFormSchema = ZNameFieldMeta.pick({
   fontSize: true,
   textAlign: true,
+  required: true,
 });
 
 type TNameFieldFormSchema = z.infer<typeof ZNameFieldFormSchema>;
@@ -36,6 +41,7 @@ export const EditorFieldNameForm = ({
     defaultValues: {
       fontSize: value.fontSize || DEFAULT_FIELD_FONT_SIZE,
       textAlign: value.textAlign ?? FIELD_DEFAULT_GENERIC_ALIGN,
+      required: value.required ?? true,
     },
   });
 
@@ -64,6 +70,8 @@ export const EditorFieldNameForm = ({
           <EditorGenericFontSizeField formControl={form.control} />
 
           <EditorGenericTextAlignField formControl={form.control} />
+
+          <EditorGenericRequiredField formControl={form.control} />
         </fieldset>
       </form>
     </Form>

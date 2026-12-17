@@ -3,8 +3,10 @@ import { FieldType } from '@prisma/client';
 import type Konva from 'konva';
 import { match } from 'ts-pattern';
 
+import { isRequiredField } from '../../utils/advanced-fields-helpers';
 import type { FieldCanvasStyleCache } from './field-canvas-style';
 import { resolveFieldCanvasStyle } from './field-canvas-style';
+import { addOptionalSigningLabel } from './field-generic-items';
 import type { FieldRenderMode, FieldToRender } from './field-renderer';
 import { renderCheckboxFieldElement } from './render-checkbox-field';
 import { renderDropdownFieldElement } from './render-dropdown-field';
@@ -22,6 +24,11 @@ type RenderFieldOptions = {
 
   translations: Record<FieldType, string> | null;
 
+  /**
+   * Label drawn above an unfilled optional field on the signing page.
+   */
+  optionalLabel?: string;
+
   mode: FieldRenderMode;
 
   scale: number;
@@ -32,6 +39,7 @@ type RenderFieldOptions = {
 export const renderField = ({
   field,
   translations,
+  optionalLabel,
   pageLayer,
   pageWidth,
   pageHeight,
@@ -54,7 +62,7 @@ export const renderField = ({
   };
 
   // If the generic text field element array changes, update the `GenericTextFieldTypeMetas` type
-  return match(field.type)
+  const rendered = match(field.type)
     .with(FieldType.INITIALS, FieldType.NAME, FieldType.EMAIL, FieldType.DATE, FieldType.TEXT, FieldType.NUMBER, () =>
       renderGenericTextFieldElement(field, options),
     )
@@ -66,4 +74,12 @@ export const renderField = ({
       throw new Error('Free signature fields are not supported');
     })
     .exhaustive();
+
+  const isReadOnly = Boolean(field.fieldMeta && 'readOnly' in field.fieldMeta && field.fieldMeta.readOnly);
+
+  if (mode === 'sign' && optionalLabel && !field.inserted && !isReadOnly && !isRequiredField(field)) {
+    addOptionalSigningLabel(rendered.fieldGroup, field.renderId, optionalLabel);
+  }
+
+  return rendered;
 };

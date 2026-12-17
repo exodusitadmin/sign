@@ -194,11 +194,18 @@ describe('validateFieldGroup', () => {
 
   it('treats an unset setting on name and email fields the same however it was written', () => {
     const nameErrors = validateFieldGroup('g', [
-      { type: FieldType.NAME, recipientId: 1, groupId: 'g', fieldMeta: { type: 'name', required: false, label: '' } },
+      { type: FieldType.NAME, recipientId: 1, groupId: 'g', fieldMeta: { type: 'name', required: true, label: '' } },
       { type: FieldType.NAME, recipientId: 1, groupId: 'g', fieldMeta: { type: 'name' } },
     ]);
 
     expect(nameErrors).toEqual([]);
+
+    const optionalNameErrors = validateFieldGroup('g', [
+      { type: FieldType.NAME, recipientId: 1, groupId: 'g', fieldMeta: { type: 'name', required: false } },
+      { type: FieldType.NAME, recipientId: 1, groupId: 'g', fieldMeta: { type: 'name' } },
+    ]);
+
+    expect(optionalNameErrors.some((error) => error.includes('required'))).toBe(true);
 
     const emailErrors = validateFieldGroup('g', [
       {
